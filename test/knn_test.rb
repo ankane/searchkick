@@ -211,7 +211,7 @@ class KnnTest < Minitest::Test
     response = Product.search(knn: {field: field, vector: [1, 2, 3], distance: distance, **knn_options}, explain: true).response.to_s
     if approx
       if Searchkick.opensearch?
-        assert_match /within top/i, response
+        assert_match(/within top/i, response)
       else
         assert_match "within top k documents", response
       end
